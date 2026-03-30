@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMH Digital Brand System - Comparison</title>
+    <style>
+        :root {
+            /* MÀU GỐC VIỆT MỸ (PRIMARY) */
+            --brand-color: #00A37B; 
+            
+            /* HỆ THỐNG MÀU MỞ RỘNG (PROPOSED SYSTEM) */
+            --vmh-50:  #f0f9f7; /* Background siêu nhẹ */
+            --vmh-100: #d1eee5; /* Border / Hover nhẹ */
+            --vmh-500: #00A37B; /* CHÍNH CHỦ (Logo/Main CTA) */
+            --vmh-600: #008564; /* Hover sâu */
+            --vmh-800: #005a44; /* Text tiêu đề - Đạt chuẩn AA */
+            --vmh-900: #003d2e; /* Text nội dung cực đậm */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0; padding: 40px; color: #333;
+        }
+
+        .wrapper { max-width: 1100px; margin: 0 auto; }
+        
+        header { text-align: center; margin-bottom: 50px; }
+        header h1 { color: var(--vmh-900); margin-bottom: 10px; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+        /* PHONG CÁCH 1: BẢO THỦ (CHỈ 1 MÀU) */
+        .rigid-style {
+            background: white; border-radius: 20px; padding: 30px;
+            border: 2px solid #eee;
+        }
+        .rigid-header { 
+            background: var(--brand-color); color: white; 
+            padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;
+        }
+        .rigid-card {
+            border: 1px solid var(--brand-color); padding: 15px; border-radius: 10px; margin-bottom: 15px;
+        }
+        .rigid-btn {
+            background: var(--brand-color); color: white; border: none;
+            width: 100%; padding: 15px; border-radius: 8px; font-weight: bold;
+        }
+
+        /* PHONG CÁCH 2: HỆ THỐNG (SCALE) */
+        .system-style {
+            background: white; border-radius: 20px; padding: 30px;
+            border: 2px solid var(--vmh-100); box-shadow: 0 10px 30px rgba(0,163,123,0.08);
+        }
+        .system-header { 
+            background: var(--vmh-50); color: var(--vmh-800); 
+            padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;
+            border: 1px solid var(--vmh-100);
+        }
+        .system-card {
+            background: white; border: 1px solid #eef2f1; padding: 15px; 
+            border-radius: 12px; margin-bottom: 15px; transition: 0.3s;
+            border-left: 4px solid var(--vmh-500);
+        }
+        .system-card:hover { transform: translateX(5px); border-color: var(--vmh-100); }
+        .system-btn {
+            background: var(--vmh-500); color: white; border: none;
+            width: 100%; padding: 15px; border-radius: 8px; font-weight: bold;
+            cursor: pointer; transition: 0.3s;
+        }
+        .system-btn:hover { background: var(--vmh-600); box-shadow: 0 5px 15px rgba(0,133,100,0.3); }
+
+        /* CHỈ SỐ */
+        .badge { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+        .bad { background: #ffebee; color: #c62828; }
+        .good { background: #e8f5e9; color: #2e7d32; }
+        
+        .footer-note {
+            margin-top: 40px; padding: 20px; background: #fff; border-radius: 10px;
+            border-left: 5px solid #ff9800;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h1>So sánh trực quan: Một màu gốc vs. Hệ thống màu</h1>
+        <p>Để Linh MKT thấy: Sự tinh tế nằm ở <b>Sắc thái</b>, không phải ở sự <b>Cứng nhắc</b>.</p>
+    </header>
+
+    <div class="grid">
+        <div class="rigid-style">
+            <span class="badge bad">Cách cũ: Chỉ dùng #00A37B</span>
+            <div class="rigid-header">HỆ THỐNG QUẢN TRỊ VMH</div>
+            
+            <div class="rigid-card">
+                <h4 style="margin:0; color:var(--brand-color)">BS. Nguyễn Văn An</h4>
+                <p style="font-size:13px">Chuyên khoa Nội - Lịch hẹn: 09:00</p>
+                <div style="color:var(--brand-color); font-weight:bold">Trạng thái: Đang chờ</div>
+            </div>
+
+            <button class="rigid-btn">XÁC NHẬN (KHÔNG PHẢN HỒI)</button>
+            <p style="font-size: 12px; color: red; margin-top: 15px;">
+                ⚠️ Lỗi: Mọi thứ đều màu xanh giống nhau, mắt không biết nhìn vào đâu trước. Nút bấm nhìn bị "lì", không có cảm giác nhấn được.
+            </p>
+        </div>
+
+        <div class="system-style">
+            <span class="badge good">Cách mới: Dùng Color Scale</span>
+            <div class="system-header"><b>HỆ THỐNG QUẢN TRỊ VMH</b></div>
+            
+            <div class="system-card">
+                <h4 style="margin:0; color:var(--vmh-800)">BS. Nguyễn Văn An</h4>
+                <p style="font-size:13px; color: #666;">Chuyên khoa Nội - Lịch hẹn: 09:00</p>
+                <div style="display:inline-block; background:var(--vmh-100); color:var(--vmh-800); padding:2px 10px; border-radius:10px; font-size:12px; font-weight:bold">
+                    Trạng thái: Đang chờ
+                </div>
+            </div>
+
+            <button class="system-btn">XÁC NHẬN (DI CHUỘT THỬ)</button>
+            <p style="font-size: 12px; color: #2e7d32; margin-top: 15px;">
+                ✅ Ưu điểm: Phân cấp rõ ràng. Màu nhạt (`50`) làm nền giúp dịu mắt. Màu đậm (`800`) giúp text quan trọng nổi bật. Nút bấm có hiệu ứng Hover tăng trải nghiệm.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <strong>Kết luận gửi Team Marketing:</strong>
+        <p>1. <b>Màu gốc (Brand Color):</b> Vẫn được dùng làm "Điểm nhấn" (Nút bấm, Logo, trạng thái chính).<br>
+        2. <b>Màu Scale:</b> Giúp website có <u>chiều sâu</u>. Nếu dùng 1 màu cho tất cả, website trông sẽ như một tờ rơi in lỗi màu, làm giảm giá trị thương hiệu "Digital Hospital" cao cấp mà chúng ta đang xây dựng.</p>
+    </div>
+</div>
+
+</body>
+</html>
